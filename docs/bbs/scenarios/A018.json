@@ -1,0 +1,249 @@
+{
+  "id": "A018",
+  "title": "0死（B0-S0）走者1塁：左中間への長打（1B）",
+  "description": "0死走者1塁から左中間を深々と破る長打が飛びました（1塁走者が3塁を回って本塁を狙っています）。あなたは【ファースト（1B）】です。正しい動きはどれですか？",
+  "category": "中継プレー",
+  "situation": {
+    "balls": 0,
+    "strikes": 0,
+    "outs": 0,
+    "runners": [
+      "r1"
+    ],
+    "targetPosition": "1B"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 155,
+      "y": 95
+    },
+    "runners": {
+      "batter": "BatterBoxR",
+      "r1": {
+        "anchor": "Base1",
+        "dx": -15,
+        "dy": -15
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 65,
+    "players": {
+      "LF": {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 65
+      },
+      "SS": {
+        "to": {
+          "between": [
+            "HitPoint",
+            "Home"
+          ],
+          "ratio": 0.42
+        },
+        "start": 20,
+        "end": 65
+      }
+    },
+    "runners": {
+      "batter": {
+        "to": {
+          "between": [
+            "Base1",
+            "Base2"
+          ],
+          "ratio": 0.5
+        },
+        "start": 20,
+        "end": 65
+      },
+      "r1": {
+        "to": {
+          "between": [
+            "Base2",
+            "Base3"
+          ],
+          "ratio": 0.55
+        },
+        "start": 15,
+        "end": 65
+      }
+    },
+    "ball": [
+      {
+        "to": "Home",
+        "start": 0,
+        "end": 20,
+        "arcHeight": 0
+      },
+      {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 65,
+        "arcHeight": 0.3
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "打者走者の1塁触塁を確認した後、マウンドと本塁の間付近（セカンドカット位置）へ移動する",
+      "isCorrect": true,
+      "explanation": "正解！外野深くからの長打で本塁返球がある場合、1Bはセカンドカット（予備中継）に入ってSSからの送球を受けたり方向修正したりします。",
+      "postTimeline": {
+        "duration": 85,
+        "players": {
+          "1B": {
+            "to": {
+              "between": [
+                "HitPoint",
+                "Home"
+              ],
+              "ratio": 0.68
+            },
+            "start": 0,
+            "end": 35
+          },
+          "2B": {
+            "to": "Base2",
+            "start": 0,
+            "end": 25
+          },
+          "3B": {
+            "to": "Base3",
+            "start": 0,
+            "end": 25
+          }
+        },
+        "runners": {
+          "batter": {
+            "to": "Base2",
+            "start": 0,
+            "end": 40
+          },
+          "r1": {
+            "to": "Home",
+            "start": 0,
+            "end": 65,
+            "hideAtEnd": true
+          }
+        },
+        "umpires": {
+          "U_Home": {
+            "to": {
+              "anchor": "Home",
+              "dx": -15,
+              "dy": 15
+            },
+            "start": 0,
+            "end": 35,
+            "callText": "OUT! (本塁阻止)",
+            "callFrame": 68
+          }
+        },
+        "ball": [
+          {
+            "to": {
+              "between": [
+                "HitPoint",
+                "Home"
+              ],
+              "ratio": 0.42
+            },
+            "start": 5,
+            "end": 38,
+            "arcHeight": 0.15
+          },
+          {
+            "to": "Home",
+            "start": 38,
+            "end": 66,
+            "arcHeight": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "1塁ベース上から動かずに打者走者が戻るのを待つ",
+      "isCorrect": false,
+      "explanation": "不正解：打者走者はすでに2塁へ進んでおり、1Bは本塁返球ラインのセカンドカットに入る必要があります。",
+      "postTimeline": {
+        "duration": 85,
+        "players": {
+          "1B": {
+            "to": "Base1",
+            "start": 0,
+            "end": 35
+          }
+        },
+        "runners": {
+          "batter": {
+            "to": "Base2",
+            "start": 0,
+            "end": 40
+          },
+          "r1": {
+            "to": "Home",
+            "start": 0,
+            "end": 65,
+            "hideAtEnd": true
+          }
+        },
+        "ball": [
+          {
+            "to": "Home",
+            "start": 38,
+            "end": 66,
+            "arcHeight": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "レフトのバックアップに向かって外野へ走る",
+      "isCorrect": false,
+      "explanation": "不正解：外野のバックアップはCFの役割であり、1Bは内野の本塁ラインで中継補助に入ります。",
+      "postTimeline": {
+        "duration": 85,
+        "players": {
+          "1B": {
+            "to": "Pos:LF",
+            "start": 0,
+            "end": 50
+          }
+        },
+        "ball": [
+          {
+            "to": "Home",
+            "start": 38,
+            "end": 66,
+            "arcHeight": 0.1
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "1B",
+      "label": "ファースト（1B）",
+      "action": "打者走者の触塁確認後、本塁ライン上のセカンドカット位置へ移動する",
+      "reason": "本塁への返球が逸れたり打者走者を2塁で刺す判断をする際に、1Bの中継補助が活きます。"
+    },
+    {
+      "position": "SS",
+      "label": "ショート（SS）",
+      "action": "左中間からのファーストカットマンに入り、本塁へ中継する",
+      "reason": "深い位置からの返球を最短ルートで本塁へ届けます。"
+    },
+    {
+      "position": "P",
+      "label": "ピッチャー（P）",
+      "action": "本塁ベース後方のバックアップに入る",
+      "reason": "本塁送球の悪送球に備えます。"
+    }
+  ]
+}

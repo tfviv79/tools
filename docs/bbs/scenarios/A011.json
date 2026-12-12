@@ -1,0 +1,232 @@
+{
+  "id": "A011",
+  "title": "2死（B3-S2）走者1・2塁：レフトへの浅いフライ（LF）",
+  "description": "2死フルカウント・走者1・2塁の場面でレフト前に落ちそうな浅いフライが上がりました（走者はスタートを切っています）。あなたは【レフト（LF）】です。正しい動きはどれですか？",
+  "category": "タッチアップ",
+  "situation": {
+    "balls": 3,
+    "strikes": 2,
+    "outs": 2,
+    "runners": [
+      "r1",
+      "r2"
+    ],
+    "targetPosition": "LF"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 145,
+      "y": 175
+    },
+    "runners": {
+      "batter": "BatterBoxR",
+      "r1": {
+        "anchor": "Base1",
+        "dx": -15,
+        "dy": -15
+      },
+      "r2": {
+        "anchor": "Base2",
+        "dx": -15,
+        "dy": 5
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 60,
+    "players": {
+      "LF": {
+        "to": {
+          "between": [
+            "Pos:LF",
+            "HitPoint"
+          ],
+          "ratio": 0.7
+        },
+        "start": 15,
+        "end": 60
+      },
+      "SS": {
+        "to": {
+          "between": [
+            "Pos:SS",
+            "HitPoint"
+          ],
+          "ratio": 0.5
+        },
+        "start": 15,
+        "end": 60
+      }
+    },
+    "runners": {
+      "batter": {
+        "to": "Base1",
+        "start": 15,
+        "end": 60
+      },
+      "r1": {
+        "to": "Base2",
+        "start": 10,
+        "end": 60
+      },
+      "r2": {
+        "to": "Base3",
+        "start": 10,
+        "end": 60
+      }
+    },
+    "ball": [
+      {
+        "to": "Home",
+        "start": 0,
+        "end": 18,
+        "arcHeight": 0
+      },
+      {
+        "to": "HitPoint",
+        "start": 18,
+        "end": 60,
+        "arcHeight": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "「オーライ！」と大きく声をかけながら全力で前進し、直接捕球する（3アウト）",
+      "isCorrect": true,
+      "explanation": "正解！2死なので直接捕球すれば即イニング終了です。SSとの衝突を防ぐため必ず大きくコールしながら前進します。",
+      "postTimeline": {
+        "duration": 60,
+        "players": {
+          "LF": {
+            "to": "HitPoint",
+            "start": 0,
+            "end": 25
+          },
+          "SS": {
+            "to": {
+              "between": [
+                "Pos:SS",
+                "HitPoint"
+              ],
+              "ratio": 0.35
+            },
+            "start": 0,
+            "end": 25
+          }
+        },
+        "runners": {
+          "batter": {
+            "to": "Base1",
+            "start": 0,
+            "end": 30,
+            "hideAtEnd": true
+          },
+          "r2": {
+            "to": "Home",
+            "start": 0,
+            "end": 40,
+            "hideAtEnd": true
+          }
+        },
+        "umpires": {
+          "U_3B": {
+            "to": {
+              "anchor": "Base3",
+              "dx": -15,
+              "dy": -15
+            },
+            "start": 0,
+            "end": 25,
+            "callText": "OUT! (3アウト)",
+            "callFrame": 28
+          }
+        },
+        "ball": [
+          {
+            "to": "HitPoint",
+            "start": 0,
+            "end": 25,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "ワンバウンドで捕ってから本塁へ送球する",
+      "isCorrect": false,
+      "explanation": "不正解：2死フルカウントで走者はすでにスタートしているため、落とすと2塁走者が確実に生還します。",
+      "postTimeline": {
+        "duration": 60,
+        "runners": {
+          "r2": {
+            "to": "Home",
+            "start": 0,
+            "end": 45,
+            "hideAtEnd": true
+          }
+        },
+        "ball": [
+          {
+            "to": "Home",
+            "start": 10,
+            "end": 50,
+            "arcHeight": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "後ろ向きに走っているSSに任せて自分は後方へ下がる",
+      "isCorrect": false,
+      "explanation": "不正解：前から打球を見られる外野手（LF）が優先して捕球するのが基本です。",
+      "postTimeline": {
+        "duration": 60,
+        "players": {
+          "LF": {
+            "to": {
+              "anchor": "Pos:LF",
+              "dx": -15,
+              "dy": -25
+            },
+            "start": 0,
+            "end": 30
+          }
+        },
+        "runners": {
+          "r2": {
+            "to": "Home",
+            "start": 0,
+            "end": 45,
+            "hideAtEnd": true
+          }
+        },
+        "ball": [
+          {
+            "to": "HitPoint",
+            "start": 0,
+            "end": 30,
+            "arcHeight": 0
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "LF",
+      "label": "レフト（LF）",
+      "action": "大きく声を出し、前から見やすい外野手が優先して捕球する",
+      "reason": "内野手は背走になるため、外野手が積極的にコールして捕球します。"
+    },
+    {
+      "position": "SS",
+      "label": "ショート（SS）",
+      "action": "LFの「オーライ」が聞こえたら衝突を避けて道を譲る",
+      "reason": "お見合いや接触を防ぐための声掛け連携が重要です。"
+    }
+  ]
+}

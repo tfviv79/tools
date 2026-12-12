@@ -1,0 +1,240 @@
+{
+  "id": "A010",
+  "title": "1死（B0-S1）走者1塁：ライト線への二塁打（RF）",
+  "description": "1死走者1塁の場面でライト線への二塁打コースの打球が飛びました（1塁走者が3塁を狙っています）。あなたは【ライト（RF）】です。正しい動きはどれですか？",
+  "category": "中継プレー",
+  "situation": {
+    "balls": 0,
+    "strikes": 1,
+    "outs": 1,
+    "runners": [
+      "r1"
+    ],
+    "targetPosition": "RF"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 425,
+      "y": 150
+    },
+    "runners": {
+      "batter": "BatterBoxR",
+      "r1": {
+        "anchor": "Base1",
+        "dx": -15,
+        "dy": -15
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 65,
+    "players": {
+      "RF": {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 65
+      },
+      "CF": {
+        "to": {
+          "anchor": "HitPoint",
+          "dx": -40,
+          "dy": -25
+        },
+        "start": 20,
+        "end": 65
+      }
+    },
+    "runners": {
+      "batter": {
+        "to": {
+          "between": [
+            "Base1",
+            "Base2"
+          ],
+          "ratio": 0.4
+        },
+        "start": 20,
+        "end": 65
+      },
+      "r1": {
+        "to": {
+          "between": [
+            "Base2",
+            "Base3"
+          ],
+          "ratio": 0.35
+        },
+        "start": 15,
+        "end": 65
+      }
+    },
+    "ball": [
+      {
+        "to": "Home",
+        "start": 0,
+        "end": 20,
+        "arcHeight": 0
+      },
+      {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 65,
+        "arcHeight": 0.25
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "打球を素早く処理し、中継に入っている2Bへ低く強い返球をする",
+      "isCorrect": true,
+      "explanation": "正解！深いライト線からは直接3塁へ投げるよりも、中継の2Bへ正確に返すことで3塁進塁や本塁突入を防げます。",
+      "postTimeline": {
+        "duration": 85,
+        "players": {
+          "2B": {
+            "to": {
+              "between": [
+                "HitPoint",
+                "Base3"
+              ],
+              "ratio": 0.45
+            },
+            "start": 0,
+            "end": 30
+          },
+          "SS": {
+            "to": "Base2",
+            "start": 0,
+            "end": 30
+          },
+          "3B": {
+            "to": "Base3",
+            "start": 0,
+            "end": 25
+          }
+        },
+        "runners": {
+          "batter": {
+            "to": "Base2",
+            "start": 0,
+            "end": 40
+          },
+          "r1": {
+            "to": "Base3",
+            "start": 0,
+            "end": 55
+          }
+        },
+        "umpires": {
+          "U_3B": {
+            "to": {
+              "anchor": "Base3",
+              "dx": -15,
+              "dy": -15
+            },
+            "start": 0,
+            "end": 40,
+            "callText": "OUT! (3塁タッチ)",
+            "callFrame": 62
+          }
+        },
+        "ball": [
+          {
+            "to": {
+              "between": [
+                "HitPoint",
+                "Base3"
+              ],
+              "ratio": 0.45
+            },
+            "start": 5,
+            "end": 35,
+            "arcHeight": 0.15
+          },
+          {
+            "to": "Base3",
+            "start": 35,
+            "end": 60,
+            "arcHeight": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "1塁ベースへ返球する",
+      "isCorrect": false,
+      "explanation": "不正解：走者はすでに2塁・3塁へ向かっており、1塁への返球では進塁を止められません。",
+      "postTimeline": {
+        "duration": 85,
+        "runners": {
+          "batter": {
+            "to": "Base2",
+            "start": 0,
+            "end": 40
+          },
+          "r1": {
+            "to": "Home",
+            "start": 0,
+            "end": 65,
+            "hideAtEnd": true
+          }
+        },
+        "ball": [
+          {
+            "to": "Base1",
+            "start": 5,
+            "end": 45,
+            "arcHeight": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "レフト方向へ遠投する",
+      "isCorrect": false,
+      "explanation": "不正解：中継の2Bを通さずに方向違いへ投げると悪送球につながります。",
+      "postTimeline": {
+        "duration": 85,
+        "runners": {
+          "r1": {
+            "to": "Home",
+            "start": 0,
+            "end": 65,
+            "hideAtEnd": true
+          }
+        },
+        "ball": [
+          {
+            "to": "Pos:LF",
+            "start": 5,
+            "end": 55,
+            "arcHeight": 0.5
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "RF",
+      "label": "ライト（RF）",
+      "action": "ファウルライン際で処理し、中継の2Bへ素早く返球する",
+      "reason": "外野深い位置からは必ずカットマンを通して精度と速さを両立させます。"
+    },
+    {
+      "position": "2B",
+      "label": "セカンド（2B）",
+      "action": "ライト線と3塁（または本塁）のライン上でカットに入る",
+      "reason": "RFからの返球を中継し、3塁または2塁へ転送します。"
+    },
+    {
+      "position": "SS",
+      "label": "ショート（SS）",
+      "action": "2塁ベースに入り、打者走者の進塁に備える",
+      "reason": "2Bが中継に出るため、SSが2塁を守ります。"
+    }
+  ]
+}

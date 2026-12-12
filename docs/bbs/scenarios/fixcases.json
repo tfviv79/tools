@@ -1,0 +1,24 @@
+{
+  "cases": [
+    "./scenarios/A001.json",
+    "./scenarios/A002.json",
+    "./scenarios/A003.json",
+    "./scenarios/A004.json",
+    "./scenarios/A005.json",
+    "./scenarios/A006.json",
+    "./scenarios/A007.json",
+    "./scenarios/A008.json",
+    "./scenarios/A009.json",
+    "./scenarios/A010.json",
+    "./scenarios/A011.json",
+    "./scenarios/A012.json",
+    "./scenarios/A013.json",
+    "./scenarios/A014.json",
+    "./scenarios/A015.json",
+    "./scenarios/A016.json",
+    "./scenarios/A017.json",
+    "./scenarios/A018.json",
+    "./scenarios/A019.json",
+    "./scenarios/A020.json"
+  ]
+}

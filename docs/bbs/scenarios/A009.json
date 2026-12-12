@@ -1,0 +1,243 @@
+{
+  "id": "A009",
+  "title": "0死（B1-S1）走者2塁：センター前ヒット・本塁返球（CF）",
+  "description": "0死走者2塁の場面で、やや浅めのセンター前ヒットが飛びました（2塁走者が3塁を回って本塁を狙っています）。あなたは【センター（CF）】です。正しい動きはどれですか？",
+  "category": "中継プレー",
+  "situation": {
+    "balls": 1,
+    "strikes": 1,
+    "outs": 0,
+    "runners": [
+      "r2"
+    ],
+    "targetPosition": "CF"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 250,
+      "y": 135
+    },
+    "runners": {
+      "batter": "BatterBoxR",
+      "r2": {
+        "anchor": "Base2",
+        "dx": -15,
+        "dy": 5
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 65,
+    "players": {
+      "CF": {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 65
+      },
+      "LF": {
+        "to": {
+          "anchor": "HitPoint",
+          "dx": -40,
+          "dy": -20
+        },
+        "start": 20,
+        "end": 65
+      }
+    },
+    "runners": {
+      "batter": {
+        "to": "Base1",
+        "start": 20,
+        "end": 65
+      },
+      "r2": {
+        "to": {
+          "between": [
+            "Base2",
+            "Base3"
+          ],
+          "ratio": 0.75
+        },
+        "start": 15,
+        "end": 65
+      }
+    },
+    "ball": [
+      {
+        "to": "Home",
+        "start": 0,
+        "end": 20,
+        "arcHeight": 0
+      },
+      {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 65,
+        "arcHeight": 0.25
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "前進して捕球し、カットマン（SS）の頭を越えない低く強いワンバウンド送球を本塁方向へ投げる",
+      "isCorrect": true,
+      "explanation": "正解！本塁への返球はカットマンが中継・調整できるよう、高さを抑えた低い送球で投げるのが鉄則です。",
+      "postTimeline": {
+        "duration": 80,
+        "players": {
+          "SS": {
+            "to": {
+              "between": [
+                "HitPoint",
+                "Home"
+              ],
+              "ratio": 0.5
+            },
+            "start": 0,
+            "end": 30
+          },
+          "2B": {
+            "to": "Base2",
+            "start": 0,
+            "end": 30
+          },
+          "C": {
+            "to": "Home",
+            "start": 0,
+            "end": 25
+          }
+        },
+        "runners": {
+          "batter": {
+            "to": "Base1",
+            "start": 0,
+            "end": 25
+          },
+          "r2": {
+            "to": "Home",
+            "start": 0,
+            "end": 60,
+            "hideAtEnd": true
+          }
+        },
+        "umpires": {
+          "U_Home": {
+            "to": {
+              "anchor": "Home",
+              "dx": -15,
+              "dy": 15
+            },
+            "start": 0,
+            "end": 35,
+            "callText": "OUT! (好返球)",
+            "callFrame": 58
+          }
+        },
+        "ball": [
+          {
+            "to": {
+              "between": [
+                "HitPoint",
+                "Home"
+              ],
+              "ratio": 0.5
+            },
+            "start": 5,
+            "end": 35,
+            "arcHeight": 0.1
+          },
+          {
+            "to": "Home",
+            "start": 35,
+            "end": 58,
+            "arcHeight": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "打者走者の二塁進塁を防ぐため2塁ベースへ山なりのボールを投げる",
+      "isCorrect": false,
+      "explanation": "不正解：2塁走者の生還を阻止するのが最優先であり、本塁方向へ低く強い送球をします。",
+      "postTimeline": {
+        "duration": 80,
+        "runners": {
+          "r2": {
+            "to": "Home",
+            "start": 0,
+            "end": 55,
+            "hideAtEnd": true
+          }
+        },
+        "umpires": {
+          "U_Home": {
+            "to": {
+              "anchor": "Home",
+              "dx": -15,
+              "dy": 15
+            },
+            "start": 0,
+            "end": 35,
+            "callText": "SAFE! (失点)",
+            "callFrame": 58
+          }
+        },
+        "ball": [
+          {
+            "to": "Base2",
+            "start": 5,
+            "end": 45,
+            "arcHeight": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "捕球後に打球を止めてから1塁へゆっくり返球する",
+      "isCorrect": false,
+      "explanation": "不正解：2塁走者が本塁を狙っているため、即座に本塁ラインへ返球する必要があります。",
+      "postTimeline": {
+        "duration": 80,
+        "runners": {
+          "r2": {
+            "to": "Home",
+            "start": 0,
+            "end": 55,
+            "hideAtEnd": true
+          }
+        },
+        "ball": [
+          {
+            "to": "Base1",
+            "start": 15,
+            "end": 60,
+            "arcHeight": 0.2
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "CF",
+      "label": "センター（CF）",
+      "action": "カットマンを通る低い送球で本塁方向へ返球する",
+      "reason": "山なりの送球はカットできず、打者走者の二塁進塁も許してしまいます。"
+    },
+    {
+      "position": "SS",
+      "label": "ショート（SS）",
+      "action": "本塁ライン上でカットに入り、Cの指示でスルーか中継する",
+      "reason": "本塁への返球ラインを整え、必要なら打者走者を2塁で刺す判断も行います。"
+    },
+    {
+      "position": "C",
+      "label": "キャッチャー（C）",
+      "action": "本塁前で構え、SSに「ノーカット！」または「カット！」と指示する",
+      "reason": "走者の位置を見て最短でアウトを取れる指示を出します。"
+    }
+  ]
+}

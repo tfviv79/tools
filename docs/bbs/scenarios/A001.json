@@ -1,0 +1,116 @@
+{
+  "id": "A001",
+  "title": "1死（B1-S1）走者1・3塁：一・三塁間の挟殺プレー",
+  "description": "1死走者1・3塁でピッチャーが1塁へ牽制し、1塁走者が1・2塁間で挟まれました（3塁走者はスタートを切りかけています）。あなたは【ピッチャー（P）】です。正しい動きはどれですか？",
+  "category": "挟殺プレー",
+  "situation": {
+    "balls": 1,
+    "strikes": 1,
+    "outs": 1,
+    "runners": ["r1", "r3"],
+    "targetPosition": "P"
+  },
+  "initialState": {
+    "hitPoint": { "x": 360, "y": 310 },
+    "runners": {
+      "r1": { "anchor": "Base1", "dx": -20, "dy": -20 },
+      "r3": { "anchor": "Base3", "dx": 15, "dy": 15 }
+    }
+  },
+  "preTimeline": {
+    "duration": 60,
+    "players": {
+      "1B": { "to": { "between": ["Base1", "Base2"], "ratio": 0.25 }, "start": 15, "end": 60 },
+      "2B": { "to": { "between": ["Base1", "Base2"], "ratio": 0.7 }, "start": 15, "end": 60 },
+      "SS": { "to": "Base2", "start": 15, "end": 60 }
+    },
+    "runners": {
+      "r1": { "to": { "between": ["Base1", "Base2"], "ratio": 0.45 }, "start": 15, "end": 60 },
+      "r3": { "to": { "between": ["Base3", "Home"], "ratio": 0.28 }, "start": 20, "end": 60 }
+    },
+    "ball": [
+      { "to": "Base1", "start": 0, "end": 20, "arcHeight": 0 },
+      { "to": { "between": ["Base1", "Base2"], "ratio": 0.25 }, "start": 20, "end": 60, "arcHeight": 0 }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "マウンドと本塁・3塁の間付近へ寄り、3塁走者の本塁突入を牽制・カバーする",
+      "isCorrect": true,
+      "explanation": "正解！1・2塁間の挟殺中に3塁走者が本塁を狙う重盗を防ぐため、Pは3塁走者と本塁ラインを意識した位置でカバーに入ります。",
+      "postTimeline": {
+        "duration": 80,
+        "players": {
+          "P": { "to": { "x": 235, "y": 355 }, "start": 0, "end": 40 },
+          "1B": { "to": { "between": ["Base1", "Base2"], "ratio": 0.48 }, "start": 0, "end": 45 },
+          "2B": { "to": { "between": ["Base1", "Base2"], "ratio": 0.55 }, "start": 0, "end": 45 },
+          "3B": { "to": "Base3", "start": 0, "end": 30 },
+          "C": { "to": "Home", "start": 0, "end": 30 }
+        },
+        "runners": {
+          "r1": { "to": { "between": ["Base1", "Base2"], "ratio": 0.5 }, "start": 0, "end": 45, "hideAtEnd": true },
+          "r3": { "to": "Base3", "start": 10, "end": 55 }
+        },
+        "umpires": {
+          "U_2B": { "to": { "between": ["Base1", "Base2"], "ratio": 0.6 }, "start": 0, "end": 40, "callText": "OUT!", "callFrame": 50 }
+        },
+        "ball": [
+          { "to": { "between": ["Base1", "Base2"], "ratio": 0.52 }, "start": 10, "end": 45, "arcHeight": 0 }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "2塁ベース上に入って1・2塁間の挟殺に加わる",
+      "isCorrect": false,
+      "explanation": "不正解：2塁にはSSが入っており、Pまで2塁側へ寄ると3塁走者の本塁突入に対応できなくなります。",
+      "postTimeline": {
+        "duration": 80,
+        "players": {
+          "P": { "to": "Base2", "start": 0, "end": 45 }
+        },
+        "runners": {
+          "r1": { "to": "Base2", "start": 0, "end": 50 },
+          "r3": { "to": "Home", "start": 0, "end": 55, "hideAtEnd": true }
+        },
+        "umpires": {
+          "U_Home": { "to": { "anchor": "Home", "dx": -15, "dy": 15 }, "start": 0, "end": 40, "callText": "SAFE! (生還)", "callFrame": 60 }
+        },
+        "ball": [
+          { "to": "Base2", "start": 10, "end": 50, "arcHeight": 0 }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "1塁ベース後方のファウルゾーンへバックアップに走る",
+      "isCorrect": false,
+      "explanation": "不正解：1塁走者の挟殺中は、3塁走者のホーム突入に備えて内野中央〜本塁側を見る必要があります。",
+      "postTimeline": {
+        "duration": 80,
+        "players": {
+          "P": { "to": { "anchor": "Base1", "dx": -30, "dy": 25 }, "start": 0, "end": 45 }
+        },
+        "runners": {
+          "r1": { "to": "Base1", "start": 0, "end": 45 },
+          "r3": { "to": "Home", "start": 0, "end": 55, "hideAtEnd": true }
+        },
+        "umpires": {
+          "U_Home": { "to": { "anchor": "Home", "dx": -15, "dy": 15 }, "start": 0, "end": 40, "callText": "SAFE! (生還)", "callFrame": 60 }
+        },
+        "ball": [
+          { "to": "Base1", "start": 10, "end": 45, "arcHeight": 0 }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    { "position": "P", "label": "ピッチャー（P）", "action": "マウンドと本塁・3塁の間付近へ寄り、3塁走者を牽制する", "reason": "挟殺中に3塁走者が本塁を狙う重盗を防ぐためです。" },
+    { "position": "C", "label": "キャッチャー（C）", "action": "本塁を守り、3塁走者の動きを野手に伝える", "reason": "3塁走者が突入してきた場合の本塁ブロック・送球指示を担います。" },
+    { "position": "1B", "label": "ファースト（1B）", "action": "走者を2塁方向へ追い込みながら短い距離で2Bへ送球する", "reason": "少ない送球回数でアウトにするため、しっかり追い込んでから投げます。" },
+    { "position": "2B", "label": "セカンド（2B）", "action": "1・2塁間で1Bからの送球を待ち、タッチアウトにする", "reason": "挟殺の受け手として走者の進塁を止めます。" },
+    { "position": "3B", "label": "サード（3B）", "action": "3塁ベースを守り、3塁走者の帰塁・飛び出しに備える", "reason": "3塁走者を釘付けにするためベースを離れません。" },
+    { "position": "SS", "label": "ショート（SS）", "action": "2塁ベースに入り、2Bの後方カバーを行う", "reason": "悪送球や挟殺が伸びた場合に備えて2塁ベースに入ります。" }
+  ]
+}

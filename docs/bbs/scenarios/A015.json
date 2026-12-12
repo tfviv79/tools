@@ -1,0 +1,262 @@
+{
+  "id": "A015",
+  "title": "0死（B1-S0）走者1・2塁：バスターのショートゴロ（2B）",
+  "description": "0死走者1・2塁で打者がバントの構えから強攻（バスター）に切り替え、ショートゴロが飛びました（1塁カバーに寄りかけていました）。あなたは【セカンド（2B）】です。正しい動きはどれですか？",
+  "category": "内野ゴロ",
+  "situation": {
+    "balls": 1,
+    "strikes": 0,
+    "outs": 0,
+    "runners": [
+      "r1",
+      "r2"
+    ],
+    "targetPosition": "2B"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 205,
+      "y": 215
+    },
+    "runners": {
+      "batter": "BatterBoxR",
+      "r1": {
+        "anchor": "Base1",
+        "dx": -15,
+        "dy": -15
+      },
+      "r2": {
+        "anchor": "Base2",
+        "dx": -15,
+        "dy": 5
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 65,
+    "players": {
+      "SS": {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 65
+      },
+      "2B": {
+        "to": {
+          "between": [
+            "Pos:2B",
+            "Base1"
+          ],
+          "ratio": 0.4
+        },
+        "start": 15,
+        "end": 50
+      }
+    },
+    "runners": {
+      "batter": {
+        "to": {
+          "x": 310,
+          "y": 360
+        },
+        "start": 25,
+        "end": 65
+      },
+      "r1": {
+        "to": {
+          "between": [
+            "Base1",
+            "Base2"
+          ],
+          "ratio": 0.5
+        },
+        "start": 15,
+        "end": 65
+      },
+      "r2": {
+        "to": {
+          "between": [
+            "Base2",
+            "Base3"
+          ],
+          "ratio": 0.5
+        },
+        "start": 15,
+        "end": 65
+      }
+    },
+    "ball": [
+      {
+        "to": "Home",
+        "start": 0,
+        "end": 20,
+        "arcHeight": 0
+      },
+      {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 65,
+        "arcHeight": 0
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "1塁カバーを中断して全力で2塁ベースへ戻り、SSからの送球を受けて1塁へ転送する",
+      "isCorrect": true,
+      "explanation": "正解！バスターでヒッティングになった瞬間、1Bは1塁へ戻るため、2Bは2塁ベースへ戻ってゲッツー（6-4-3）を完成させます。",
+      "postTimeline": {
+        "duration": 80,
+        "players": {
+          "2B": {
+            "to": "Base2",
+            "start": 0,
+            "end": 30
+          },
+          "1B": {
+            "to": "Base1",
+            "start": 0,
+            "end": 30
+          }
+        },
+        "runners": {
+          "batter": {
+            "to": "Base1",
+            "start": 0,
+            "end": 70,
+            "hideAtEnd": true
+          },
+          "r1": {
+            "to": "Base2",
+            "start": 0,
+            "end": 35,
+            "hideAtEnd": true
+          },
+          "r2": {
+            "to": "Base3",
+            "start": 0,
+            "end": 50
+          }
+        },
+        "umpires": {
+          "U_2B": {
+            "to": {
+              "anchor": "Base2",
+              "dx": -15,
+              "dy": -15
+            },
+            "start": 0,
+            "end": 25,
+            "callText": "OUT!",
+            "callFrame": 35
+          },
+          "U_1B": {
+            "to": {
+              "anchor": "Base1",
+              "dx": -15,
+              "dy": -15
+            },
+            "start": 0,
+            "end": 40,
+            "callText": "OUT! (併殺)",
+            "callFrame": 72
+          }
+        },
+        "ball": [
+          {
+            "to": "Base2",
+            "start": 10,
+            "end": 34,
+            "arcHeight": 0
+          },
+          {
+            "to": "Base1",
+            "start": 34,
+            "end": 70,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "そのまま1塁ベースに入って1塁送球を待つ",
+      "isCorrect": false,
+      "explanation": "不正解：2塁ベースが無人になってしまい、併殺のチャンスを逃してしまいます。",
+      "postTimeline": {
+        "duration": 80,
+        "players": {
+          "2B": {
+            "to": "Base1",
+            "start": 0,
+            "end": 35
+          }
+        },
+        "runners": {
+          "r1": {
+            "to": "Base2",
+            "start": 0,
+            "end": 40
+          },
+          "r2": {
+            "to": "Base3",
+            "start": 0,
+            "end": 50
+          }
+        },
+        "ball": [
+          {
+            "to": "Base1",
+            "start": 10,
+            "end": 50,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "3塁ベースカバーに向かって走る",
+      "isCorrect": false,
+      "explanation": "不正解：3塁には3Bがいるため、2Bは2塁ベースのピボットマンに入ります。",
+      "postTimeline": {
+        "duration": 80,
+        "players": {
+          "2B": {
+            "to": "Base3",
+            "start": 0,
+            "end": 45
+          }
+        },
+        "ball": [
+          {
+            "to": "Base1",
+            "start": 10,
+            "end": 50,
+            "arcHeight": 0
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "2B",
+      "label": "セカンド（2B）",
+      "action": "バスターを見極めたら即座に2塁ベースへ戻り、6-4-3の併殺を狙う",
+      "reason": "バントシフトの動きから素早く通常の守備体形へ切り替えることが重要です。"
+    },
+    {
+      "position": "1B",
+      "label": "ファースト（1B）",
+      "action": "打者がバットを引いて強攻したらすぐ1塁ベースへ戻る",
+      "reason": "2Bが2塁へ戻れるよう、1Bが自分のベースを守ります。"
+    },
+    {
+      "position": "SS",
+      "label": "ショート（SS）",
+      "action": "ゴロを捕球し、2塁ベースへ戻る2Bへタイミングを合わせて送球する",
+      "reason": "2Bがベースに入るタイミングを見て正確にトス・送球します。"
+    }
+  ]
+}

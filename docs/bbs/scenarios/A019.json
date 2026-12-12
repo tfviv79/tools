@@ -1,0 +1,247 @@
+{
+  "id": "A019",
+  "title": "1死（B1-S2）走者1・3塁：浅いライトフライ（RF）",
+  "description": "1死走者1・3塁の場面で浅めのライトフライが上がりました（3塁走者がタッチアップの構えを見せています）。あなたは【ライト（RF）】です。正しい動きはどれですか？",
+  "category": "タッチアップ",
+  "situation": {
+    "balls": 1,
+    "strikes": 2,
+    "outs": 1,
+    "runners": [
+      "r1",
+      "r3"
+    ],
+    "targetPosition": "RF"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 355,
+      "y": 175
+    },
+    "runners": {
+      "batter": "BatterBoxR",
+      "r1": {
+        "anchor": "Base1",
+        "dx": -15,
+        "dy": -15
+      },
+      "r3": {
+        "anchor": "Base3",
+        "dx": 5,
+        "dy": 15
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 60,
+    "players": {
+      "RF": {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 60
+      },
+      "CF": {
+        "to": {
+          "anchor": "HitPoint",
+          "dx": -40,
+          "dy": -20
+        },
+        "start": 20,
+        "end": 60
+      }
+    },
+    "runners": {
+      "batter": {
+        "to": "Base1",
+        "start": 20,
+        "end": 60
+      },
+      "r1": {
+        "to": "Base1",
+        "start": 15,
+        "end": 60
+      },
+      "r3": {
+        "to": "Base3",
+        "start": 15,
+        "end": 60
+      }
+    },
+    "ball": [
+      {
+        "to": "Home",
+        "start": 0,
+        "end": 20,
+        "arcHeight": 0
+      },
+      {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 60,
+        "arcHeight": 1.1
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "打球の後ろから勢いをつけて捕球し、そのままステップして本塁方向（カットマン2B）へ強く返球する",
+      "isCorrect": true,
+      "explanation": "正解！浅いフライでは捕球と同時に本塁方向へ体重移動（ステップ）することで、速くて強い返球ができ、3塁走者のタッチアップを阻止できます。",
+      "postTimeline": {
+        "duration": 80,
+        "players": {
+          "2B": {
+            "to": {
+              "between": [
+                "HitPoint",
+                "Home"
+              ],
+              "ratio": 0.45
+            },
+            "start": 0,
+            "end": 25
+          },
+          "SS": {
+            "to": "Base2",
+            "start": 0,
+            "end": 25
+          },
+          "C": {
+            "to": "Home",
+            "start": 0,
+            "end": 20
+          }
+        },
+        "runners": {
+          "batter": {
+            "to": "Base1",
+            "start": 0,
+            "end": 25,
+            "hideAtEnd": true
+          },
+          "r3": {
+            "to": "Home",
+            "start": 10,
+            "end": 65,
+            "hideAtEnd": true
+          }
+        },
+        "umpires": {
+          "U_1B": {
+            "to": {
+              "anchor": "Base1",
+              "dx": -15,
+              "dy": -15
+            },
+            "start": 0,
+            "end": 25,
+            "callText": "OUT! (捕球)",
+            "callFrame": 12
+          },
+          "U_Home": {
+            "to": {
+              "anchor": "Home",
+              "dx": -15,
+              "dy": 15
+            },
+            "start": 0,
+            "end": 35,
+            "callText": "OUT! (ﾀｯﾁｱｯﾌﾟ阻止)",
+            "callFrame": 62
+          }
+        },
+        "ball": [
+          {
+            "to": {
+              "between": [
+                "HitPoint",
+                "Home"
+              ],
+              "ratio": 0.45
+            },
+            "start": 10,
+            "end": 35,
+            "arcHeight": 0.1
+          },
+          {
+            "to": "Home",
+            "start": 35,
+            "end": 60,
+            "arcHeight": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "1塁走者を警戒して1塁へ返球する",
+      "isCorrect": false,
+      "explanation": "不正解：1塁へ投げている間に3塁走者が確実に生還してしまいます。最優先は3塁走者の本塁阻止です。",
+      "postTimeline": {
+        "duration": 80,
+        "runners": {
+          "r3": {
+            "to": "Home",
+            "start": 10,
+            "end": 60,
+            "hideAtEnd": true
+          }
+        },
+        "ball": [
+          {
+            "to": "Base1",
+            "start": 10,
+            "end": 40,
+            "arcHeight": 0.15
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "捕球後に立ち止まってから3塁ベースへ返球する",
+      "isCorrect": false,
+      "explanation": "不正解：3塁走者はすでに本塁へスタートしているため、本塁ラインへ返球します。",
+      "postTimeline": {
+        "duration": 80,
+        "runners": {
+          "r3": {
+            "to": "Home",
+            "start": 10,
+            "end": 60,
+            "hideAtEnd": true
+          }
+        },
+        "ball": [
+          {
+            "to": "Base3",
+            "start": 10,
+            "end": 50,
+            "arcHeight": 0.15
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "RF",
+      "label": "ライト（RF）",
+      "action": "後ろから助走をつけて捕球し、本塁方向へ低く強く返球する",
+      "reason": "助走とステップを使うことで返球の初速が大きく上がります。"
+    },
+    {
+      "position": "2B",
+      "label": "セカンド（2B）",
+      "action": "ライトと本塁のライン上でカットに入り、Cの指示に従う",
+      "reason": "返球の軌道修正と1塁走者の二進警戒を兼ねます。"
+    },
+    {
+      "position": "C",
+      "label": "キャッチャー（C）",
+      "action": "本塁前でタッチ体勢に入り、2Bへスルー・カットを指示する",
+      "reason": "3塁走者のタイミングを見て指示を出します。"
+    }
+  ]
+}

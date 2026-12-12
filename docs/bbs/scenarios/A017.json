@@ -1,0 +1,213 @@
+{
+  "id": "A017",
+  "title": "1死（B1-S1）走者1・2塁：三塁側の内野フライ（3B）",
+  "description": "1死走者1・2塁の場面で三塁線付近に高い内野フライが上がりました（審判がインフィールドフライを宣告しました）。あなたは【サード（3B）】です。正しい動きはどれですか？",
+  "category": "タッチアップ",
+  "situation": {
+    "balls": 1,
+    "strikes": 1,
+    "outs": 1,
+    "runners": [
+      "r1",
+      "r2"
+    ],
+    "targetPosition": "3B"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 165,
+      "y": 315
+    },
+    "runners": {
+      "batter": "BatterBoxR",
+      "r1": {
+        "anchor": "Base1",
+        "dx": -15,
+        "dy": -15
+      },
+      "r2": {
+        "anchor": "Base2",
+        "dx": -15,
+        "dy": 5
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 65,
+    "players": {
+      "3B": {
+        "to": {
+          "between": [
+            "Pos:3B",
+            "HitPoint"
+          ],
+          "ratio": 0.65
+        },
+        "start": 15,
+        "end": 65
+      },
+      "P": {
+        "to": {
+          "between": [
+            "Pos:P",
+            "HitPoint"
+          ],
+          "ratio": 0.4
+        },
+        "start": 20,
+        "end": 65
+      }
+    },
+    "runners": {
+      "batter": {
+        "to": "Base1",
+        "start": 20,
+        "end": 65
+      },
+      "r1": {
+        "to": "Base1",
+        "start": 15,
+        "end": 65
+      },
+      "r2": {
+        "to": "Base2",
+        "start": 15,
+        "end": 65
+      }
+    },
+    "ball": [
+      {
+        "to": "Home",
+        "start": 0,
+        "end": 18,
+        "arcHeight": 0
+      },
+      {
+        "to": "HitPoint",
+        "start": 18,
+        "end": 65,
+        "arcHeight": 1.5
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "「オーライ！」と声をかけて確実に捕球し、走者の進塁（リタッチ）を監視する",
+      "isCorrect": true,
+      "explanation": "正解！インフィールドフライ宣告で打者はアウトですが、インプレー中のため、落球しても走者が進塁しないようしっかり捕球し、離塁にも目を配ります。",
+      "postTimeline": {
+        "duration": 60,
+        "players": {
+          "3B": {
+            "to": "HitPoint",
+            "start": 0,
+            "end": 25
+          },
+          "SS": {
+            "to": "Base3",
+            "start": 0,
+            "end": 25
+          }
+        },
+        "runners": {
+          "batter": {
+            "to": "Base1",
+            "start": 0,
+            "end": 30,
+            "hideAtEnd": true
+          }
+        },
+        "umpires": {
+          "U_3B": {
+            "to": {
+              "anchor": "Base3",
+              "dx": -15,
+              "dy": -15
+            },
+            "start": 0,
+            "end": 20,
+            "callText": "OUT! (ｲﾝﾌｨｰﾙﾄﾞ)",
+            "callFrame": 25
+          }
+        },
+        "ball": [
+          {
+            "to": "HitPoint",
+            "start": 0,
+            "end": 25,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "故意に落球して3塁→2塁の併殺を狙う",
+      "isCorrect": false,
+      "explanation": "不正解：インフィールドフライ宣告時は打者がすでにアウトになっており、フォースプレーは消滅しているため併殺にはできません。",
+      "postTimeline": {
+        "duration": 60,
+        "runners": {
+          "r2": {
+            "to": "Base3",
+            "start": 15,
+            "end": 50
+          }
+        },
+        "ball": [
+          {
+            "to": "HitPoint",
+            "start": 0,
+            "end": 25,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "フェア・ファウルのライン際を譲ってPに捕らせる",
+      "isCorrect": false,
+      "explanation": "不正解：前方へ走り込める3Bが捕球するのが最も安全で確実です。",
+      "postTimeline": {
+        "duration": 60,
+        "players": {
+          "3B": {
+            "to": "Base3",
+            "start": 0,
+            "end": 30
+          }
+        },
+        "ball": [
+          {
+            "to": "HitPoint",
+            "start": 0,
+            "end": 25,
+            "arcHeight": 0
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "3B",
+      "label": "サード（3B）",
+      "action": "大きくコールして確実に捕球し、2塁走者の動きを見る",
+      "reason": "インフィールドフライでも走者は自己責任で進塁できるため、捕球と牽制が大切です。"
+    },
+    {
+      "position": "SS",
+      "label": "ショート（SS）",
+      "action": "3Bが前に出た3塁ベースをカバーする",
+      "reason": "2塁走者がタッチアップや進塁を狙った場合に備えます。"
+    },
+    {
+      "position": "C",
+      "label": "キャッチャー（C）",
+      "action": "フェアゾーンかファウルゾーンかを声で知らせる",
+      "reason": "ファウル側なら無理に捕らない判断も含めて指示します。"
+    }
+  ]
+}

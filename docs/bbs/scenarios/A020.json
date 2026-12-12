@@ -1,0 +1,221 @@
+{
+  "id": "A020",
+  "title": "2死（B0-S1）走者2塁：三塁線へのセーフティバント（C）",
+  "description": "2死走者2塁の場面で打者が三塁線へセーフティバントを転がし、3Bが前進して捕球しようとしています。あなたは【キャッチャー（C）】です。正しい動きはどれですか？",
+  "category": "バント処理",
+  "situation": {
+    "balls": 0,
+    "strikes": 1,
+    "outs": 2,
+    "runners": [
+      "r2"
+    ],
+    "targetPosition": "C"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 195,
+      "y": 355
+    },
+    "runners": {
+      "batter": "BatterBoxR",
+      "r2": {
+        "anchor": "Base2",
+        "dx": -15,
+        "dy": 5
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 60,
+    "players": {
+      "3B": {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 60
+      },
+      "P": {
+        "to": {
+          "x": 230,
+          "y": 345
+        },
+        "start": 20,
+        "end": 60
+      }
+    },
+    "runners": {
+      "batter": {
+        "to": {
+          "x": 300,
+          "y": 370
+        },
+        "start": 20,
+        "end": 60
+      },
+      "r2": {
+        "to": {
+          "between": [
+            "Base2",
+            "Base3"
+          ],
+          "ratio": 0.5
+        },
+        "start": 15,
+        "end": 60
+      }
+    },
+    "ball": [
+      {
+        "to": "Home",
+        "start": 0,
+        "end": 20,
+        "arcHeight": 0
+      },
+      {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 60,
+        "arcHeight": 0
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "3Bへ「ファースト！」と指示を出しつつ、1塁送球の悪送球に備えて1塁後方へバックアップに走る",
+      "isCorrect": true,
+      "explanation": "正解！2死なので打者走者を1塁でアウトにすればチェンジです。Pが打球処理に向かっているため、捕手が1塁後方のバックアップへ走ります。",
+      "postTimeline": {
+        "duration": 75,
+        "players": {
+          "C": {
+            "to": {
+              "between": [
+                "Home",
+                "Base1"
+              ],
+              "ratio": 0.45
+            },
+            "start": 0,
+            "end": 40
+          },
+          "1B": {
+            "to": "Base1",
+            "start": 0,
+            "end": 25
+          }
+        },
+        "runners": {
+          "batter": {
+            "to": "Base1",
+            "start": 0,
+            "end": 48,
+            "hideAtEnd": true
+          },
+          "r2": {
+            "to": "Base3",
+            "start": 0,
+            "end": 45
+          }
+        },
+        "umpires": {
+          "U_1B": {
+            "to": {
+              "anchor": "Base1",
+              "dx": -15,
+              "dy": -15
+            },
+            "start": 0,
+            "end": 35,
+            "callText": "OUT! (3アウト)",
+            "callFrame": 46
+          }
+        },
+        "ball": [
+          {
+            "to": "Base1",
+            "start": 10,
+            "end": 44,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "2塁走者が3塁へ来るのに備えて3塁ベースカバーに走る",
+      "isCorrect": false,
+      "explanation": "不正解：2死なので1塁で打者走者をアウトにするのが最優先であり、3塁へ投げる場面ではありません。",
+      "postTimeline": {
+        "duration": 75,
+        "players": {
+          "C": {
+            "to": "Base3",
+            "start": 0,
+            "end": 45
+          }
+        },
+        "runners": {
+          "batter": {
+            "to": "Base1",
+            "start": 0,
+            "end": 48
+          }
+        },
+        "ball": [
+          {
+            "to": "Base1",
+            "start": 10,
+            "end": 44,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "ホームベース上に座ったまま動かずに見守る",
+      "isCorrect": false,
+      "explanation": "不正解：2死で1塁送球が急がれる場面では、捕手も1塁後方へバックアップに走るのが基本です。",
+      "postTimeline": {
+        "duration": 75,
+        "runners": {
+          "batter": {
+            "to": "Base1",
+            "start": 0,
+            "end": 48,
+            "hideAtEnd": true
+          }
+        },
+        "ball": [
+          {
+            "to": "Base1",
+            "start": 10,
+            "end": 44,
+            "arcHeight": 0
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "C",
+      "label": "キャッチャー（C）",
+      "action": "「ファースト！」と指示を出し、1塁後方へバックアップに走る",
+      "reason": "3Bが急いで1塁へ投げる際の悪送球に備えてカバーします。"
+    },
+    {
+      "position": "3B",
+      "label": "サード（3B）",
+      "action": "前進チャージして素早く捕球し、1塁へ送球する",
+      "reason": "2死のため打者走者を1塁でアウトにしてイニングを終わらせます。"
+    },
+    {
+      "position": "1B",
+      "label": "ファースト（1B）",
+      "action": "1塁ベースに入り、3Bからの送球を受ける",
+      "reason": "セーフティバントの急送球を確実に捕球します。"
+    }
+  ]
+}

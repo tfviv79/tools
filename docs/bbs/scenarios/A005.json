@@ -1,0 +1,250 @@
+{
+  "id": "A005",
+  "title": "1死（B2-S1）走者1・3塁：一・三塁の重盗対策（2B）",
+  "description": "1死走者1・3塁の場面で1塁走者が二盗を仕掛け、キャッチャーが2塁方向へ送球しました。あなたは【セカンド（2B）】です。正しい動きはどれですか？",
+  "category": "盗塁・重盗対策",
+  "situation": {
+    "balls": 2,
+    "strikes": 1,
+    "outs": 1,
+    "runners": [
+      "r1",
+      "r3"
+    ],
+    "targetPosition": "2B"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 250,
+      "y": 420
+    },
+    "runners": {
+      "r1": {
+        "anchor": "Base1",
+        "dx": -15,
+        "dy": -15
+      },
+      "r3": {
+        "anchor": "Base3",
+        "dx": 5,
+        "dy": 15
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 60,
+    "players": {
+      "SS": {
+        "to": {
+          "between": [
+            "Base2",
+            "Pos:P"
+          ],
+          "ratio": 0.3
+        },
+        "start": 15,
+        "end": 60
+      }
+    },
+    "runners": {
+      "r1": {
+        "to": {
+          "between": [
+            "Base1",
+            "Base2"
+          ],
+          "ratio": 0.55
+        },
+        "start": 10,
+        "end": 60
+      },
+      "r3": {
+        "to": {
+          "between": [
+            "Base3",
+            "Home"
+          ],
+          "ratio": 0.25
+        },
+        "start": 20,
+        "end": 60
+      }
+    },
+    "ball": [
+      {
+        "to": "Home",
+        "start": 0,
+        "end": 20,
+        "arcHeight": 0
+      },
+      {
+        "to": {
+          "between": [
+            "Home",
+            "Base2"
+          ],
+          "ratio": 0.45
+        },
+        "start": 20,
+        "end": 60,
+        "arcHeight": 0.15
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "2塁ベース上に入り、3塁走者の動きをSSへ伝えながら2塁送球に備える",
+      "isCorrect": true,
+      "explanation": "正解！SSが前でカット役に入るため、2Bは2塁ベースに入って盗塁阻止と送球受けを担当します。",
+      "postTimeline": {
+        "duration": 75,
+        "players": {
+          "2B": {
+            "to": "Base2",
+            "start": 0,
+            "end": 30
+          },
+          "SS": {
+            "to": {
+              "between": [
+                "Base2",
+                "Pos:P"
+              ],
+              "ratio": 0.4
+            },
+            "start": 0,
+            "end": 30
+          },
+          "3B": {
+            "to": "Base3",
+            "start": 0,
+            "end": 25
+          }
+        },
+        "runners": {
+          "r1": {
+            "to": "Base2",
+            "start": 0,
+            "end": 45,
+            "hideAtEnd": true
+          },
+          "r3": {
+            "to": "Base3",
+            "start": 10,
+            "end": 50
+          }
+        },
+        "umpires": {
+          "U_2B": {
+            "to": {
+              "anchor": "Base2",
+              "dx": -15,
+              "dy": -15
+            },
+            "start": 0,
+            "end": 35,
+            "callText": "OUT! (盗塁死)",
+            "callFrame": 45
+          }
+        },
+        "ball": [
+          {
+            "to": "Base2",
+            "start": 0,
+            "end": 42,
+            "arcHeight": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "3塁ベースカバーに向かって走る",
+      "isCorrect": false,
+      "explanation": "不正解：3塁には3Bが残っており、2Bが2塁を空けると二盗が完全にフリーになります。",
+      "postTimeline": {
+        "duration": 75,
+        "players": {
+          "2B": {
+            "to": "Base3",
+            "start": 0,
+            "end": 45
+          }
+        },
+        "runners": {
+          "r1": {
+            "to": "Base2",
+            "start": 0,
+            "end": 40
+          }
+        },
+        "ball": [
+          {
+            "to": "Base2",
+            "start": 0,
+            "end": 42,
+            "arcHeight": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "1塁ベース上に入って1塁走者の帰塁に備える",
+      "isCorrect": false,
+      "explanation": "不正解：1塁は1Bが守っており、2Bは2塁ベース周辺で二盗対応を行います。",
+      "postTimeline": {
+        "duration": 75,
+        "players": {
+          "2B": {
+            "to": "Base1",
+            "start": 0,
+            "end": 45
+          }
+        },
+        "runners": {
+          "r1": {
+            "to": "Base2",
+            "start": 0,
+            "end": 40
+          }
+        },
+        "ball": [
+          {
+            "to": "Base2",
+            "start": 0,
+            "end": 42,
+            "arcHeight": 0.1
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "2B",
+      "label": "セカンド（2B）",
+      "action": "2塁ベースに入り、捕手からの送球を受ける体制をとる",
+      "reason": "右打者・左打者を問わず重盗警戒時は2Bが2塁ベース、SSがカット役などの分担が有効です。"
+    },
+    {
+      "position": "SS",
+      "label": "ショート（SS）",
+      "action": "2塁ベース手前に出て、3塁走者が本塁突入したらカットして本塁へ返す",
+      "reason": "本塁生還を阻止するための中継（カット）役を担います。"
+    },
+    {
+      "position": "C",
+      "label": "キャッチャー（C）",
+      "action": "3塁走者をチラッと牽制してから低い送球を2塁方向へ投げる",
+      "reason": "カットできる高さに投げることが重盗対策の基本です。"
+    },
+    {
+      "position": "3B",
+      "label": "サード（3B）",
+      "action": "3塁ベース上で3塁走者の帰塁・飛び出しを見張る",
+      "reason": "3塁走者が飛び出した場合に備えます。"
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "id": "A016",
+  "title": "2死（B2-S2）走者満塁：二遊間のゴロ（SS）",
+  "description": "2死満塁の場面で二遊間のゴロを2塁ベース寄りで捕球しました（1塁よりも2塁ベースの方が近い位置です）。あなたは【ショート（SS）】です。正しい動きはどれですか？",
+  "category": "内野ゴロ",
+  "situation": {
+    "balls": 2,
+    "strikes": 2,
+    "outs": 2,
+    "runners": [
+      "r1",
+      "r2",
+      "r3"
+    ],
+    "targetPosition": "SS"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 225,
+      "y": 205
+    },
+    "runners": {
+      "batter": "BatterBoxR",
+      "r1": {
+        "anchor": "Base1",
+        "dx": -15,
+        "dy": -15
+      },
+      "r2": {
+        "anchor": "Base2",
+        "dx": -15,
+        "dy": 5
+      },
+      "r3": {
+        "anchor": "Base3",
+        "dx": 5,
+        "dy": 15
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 60,
+    "players": {
+      "SS": {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 60
+      },
+      "2B": {
+        "to": "Base2",
+        "start": 20,
+        "end": 60
+      }
+    },
+    "runners": {
+      "batter": {
+        "to": {
+          "x": 315,
+          "y": 355
+        },
+        "start": 20,
+        "end": 60
+      },
+      "r1": {
+        "to": {
+          "between": [
+            "Base1",
+            "Base2"
+          ],
+          "ratio": 0.45
+        },
+        "start": 15,
+        "end": 60
+      },
+      "r2": {
+        "to": {
+          "between": [
+            "Base2",
+            "Base3"
+          ],
+          "ratio": 0.5
+        },
+        "start": 15,
+        "end": 60
+      },
+      "r3": {
+        "to": {
+          "between": [
+            "Base3",
+            "Home"
+          ],
+          "ratio": 0.6
+        },
+        "start": 15,
+        "end": 60
+      }
+    },
+    "ball": [
+      {
+        "to": "Home",
+        "start": 0,
+        "end": 20,
+        "arcHeight": 0
+      },
+      {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 60,
+        "arcHeight": 0
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "自ら2塁ベースを踏むか、ベース上の2Bへトスして最も近い2塁でフォースアウトを取る（3アウト）",
+      "isCorrect": true,
+      "explanation": "正解！2死満塁ではどの塁でもフォースアウトが成立するため、遠投リスクのある1塁や本塁ではなく最も近い2塁で確実にアウトにします。",
+      "postTimeline": {
+        "duration": 65,
+        "players": {
+          "SS": {
+            "to": {
+              "between": [
+                "HitPoint",
+                "Base2"
+              ],
+              "ratio": 0.5
+            },
+            "start": 0,
+            "end": 25
+          },
+          "2B": {
+            "to": "Base2",
+            "start": 0,
+            "end": 20
+          }
+        },
+        "runners": {
+          "r1": {
+            "to": "Base2",
+            "start": 0,
+            "end": 40,
+            "hideAtEnd": true
+          },
+          "r3": {
+            "to": "Home",
+            "start": 0,
+            "end": 40,
+            "hideAtEnd": true
+          }
+        },
+        "umpires": {
+          "U_2B": {
+            "to": {
+              "anchor": "Base2",
+              "dx": -15,
+              "dy": -15
+            },
+            "start": 0,
+            "end": 25,
+            "callText": "OUT! (チェンジ)",
+            "callFrame": 32
+          }
+        },
+        "ball": [
+          {
+            "to": "Base2",
+            "start": 8,
+            "end": 28,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "体勢を立て直して1塁へ全力で遠投する",
+      "isCorrect": false,
+      "explanation": "不正解：2塁で簡単にアウトが取れる場面でわざわざ遠い1塁へ投げると、悪送球や内野安打のリスクが高まります。",
+      "postTimeline": {
+        "duration": 65,
+        "runners": {
+          "batter": {
+            "to": "Base1",
+            "start": 0,
+            "end": 42
+          },
+          "r3": {
+            "to": "Home",
+            "start": 0,
+            "end": 40,
+            "hideAtEnd": true
+          }
+        },
+        "ball": [
+          {
+            "to": "Base1",
+            "start": 12,
+            "end": 52,
+            "arcHeight": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "3塁走者を刺すため本塁へ送球する",
+      "isCorrect": false,
+      "explanation": "不正解：逆方向の本塁へ投げるよりも、目の前の2塁でフォースアウトにする方が確実です。",
+      "postTimeline": {
+        "duration": 65,
+        "runners": {
+          "r3": {
+            "to": "Home",
+            "start": 0,
+            "end": 38,
+            "hideAtEnd": true
+          }
+        },
+        "ball": [
+          {
+            "to": "Home",
+            "start": 12,
+            "end": 50,
+            "arcHeight": 0.1
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "SS",
+      "label": "ショート（SS）",
+      "action": "自ら2塁を踏むか2Bへトスして、最も確実に3アウト目を取る",
+      "reason": "2死のフォースプレーは一番近い塁でアウトを取るのが基本です。"
+    },
+    {
+      "position": "2B",
+      "label": "セカンド（2B）",
+      "action": "2塁ベースに入り、SSからのトスを受ける",
+      "reason": "SSがそのまま踏める場合も、トスしやすいようベースで構えます。"
+    }
+  ]
+}

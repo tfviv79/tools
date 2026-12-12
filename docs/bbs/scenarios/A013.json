@@ -1,0 +1,210 @@
+{
+  "id": "A013",
+  "title": "1死（B2-S1）走者3塁：ワイルドピッチの本塁カバー（P）",
+  "description": "1死走者3塁の場面で投球がワンバウンドし、キャッチャーがバックネット方向へ大きく弾きました（3塁走者が本塁へスタートしています）。あなたは【ピッチャー（P）】です。正しい動きはどれですか？",
+  "category": "カバーリング",
+  "situation": {
+    "balls": 2,
+    "strikes": 1,
+    "outs": 1,
+    "runners": [
+      "r3"
+    ],
+    "targetPosition": "P"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 250,
+      "y": 455
+    },
+    "runners": {
+      "r3": {
+        "anchor": "Base3",
+        "dx": 5,
+        "dy": 15
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 50,
+    "players": {
+      "C": {
+        "to": {
+          "x": 255,
+          "y": 445
+        },
+        "start": 20,
+        "end": 50
+      }
+    },
+    "runners": {
+      "r3": {
+        "to": {
+          "between": [
+            "Base3",
+            "Home"
+          ],
+          "ratio": 0.45
+        },
+        "start": 22,
+        "end": 50
+      }
+    },
+    "ball": [
+      {
+        "to": "Home",
+        "start": 0,
+        "end": 22,
+        "arcHeight": 0
+      },
+      {
+        "to": "HitPoint",
+        "start": 22,
+        "end": 50,
+        "arcHeight": 0
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "全力でホームベースカバーへ走り、Cからのトスを受けて3塁走者にタッチする",
+      "isCorrect": true,
+      "explanation": "正解！捕手がボールを追いかけている間、本塁ベースはピッチャーが必ずカバーに入ります。",
+      "postTimeline": {
+        "duration": 70,
+        "players": {
+          "P": {
+            "to": "Home",
+            "start": 0,
+            "end": 32
+          },
+          "C": {
+            "to": "HitPoint",
+            "start": 0,
+            "end": 25
+          }
+        },
+        "runners": {
+          "r3": {
+            "to": "Home",
+            "start": 0,
+            "end": 42,
+            "hideAtEnd": true
+          }
+        },
+        "umpires": {
+          "U_Home": {
+            "to": {
+              "anchor": "Home",
+              "dx": -15,
+              "dy": 15
+            },
+            "start": 0,
+            "end": 30,
+            "callText": "OUT! (本塁タッチ)",
+            "callFrame": 42
+          }
+        },
+        "ball": [
+          {
+            "to": "Home",
+            "start": 22,
+            "end": 40,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "マウンドから動かず捕手が戻ってくるのを待つ",
+      "isCorrect": false,
+      "explanation": "不正解：本塁が無人になると3塁走者に簡単に生還されてしまいます。",
+      "postTimeline": {
+        "duration": 70,
+        "runners": {
+          "r3": {
+            "to": "Home",
+            "start": 0,
+            "end": 40,
+            "hideAtEnd": true
+          }
+        },
+        "umpires": {
+          "U_Home": {
+            "to": {
+              "anchor": "Home",
+              "dx": -15,
+              "dy": 15
+            },
+            "start": 0,
+            "end": 30,
+            "callText": "SAFE! (失点)",
+            "callFrame": 42
+          }
+        },
+        "ball": [
+          {
+            "to": "Home",
+            "start": 22,
+            "end": 50,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "3塁ベースカバーに向かって走る",
+      "isCorrect": false,
+      "explanation": "不正解：3塁には3Bがいるため、Pは空いた本塁のベースカバーへ走ります。",
+      "postTimeline": {
+        "duration": 70,
+        "players": {
+          "P": {
+            "to": "Base3",
+            "start": 0,
+            "end": 45
+          }
+        },
+        "runners": {
+          "r3": {
+            "to": "Home",
+            "start": 0,
+            "end": 40,
+            "hideAtEnd": true
+          }
+        },
+        "ball": [
+          {
+            "to": "HitPoint",
+            "start": 0,
+            "end": 30,
+            "arcHeight": 0
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "P",
+      "label": "ピッチャー（P）",
+      "action": "投球後、捕手が弾いたら即座にホームベースカバーへダッシュする",
+      "reason": "投球した瞬間からワイルドピッチに備えた一歩目を切るのが理想です。"
+    },
+    {
+      "position": "C",
+      "label": "キャッチャー（C）",
+      "action": "素早くボールを拾い、本塁カバーのPへ低いトスをする",
+      "reason": "タッチしやすいようPの胸〜腰の高さへ素早くトスします。"
+    },
+    {
+      "position": "3B",
+      "label": "サード（3B）",
+      "action": "3塁ベースを守り、走者が引き返した場合に備える",
+      "reason": "走者が本塁突入を諦めて戻った場合に備えます。"
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "id": "A004",
+  "title": "0死（B0-S1）走者1・2塁：バントシフト（三塁線）",
+  "description": "0死走者1・2塁から打者が三塁線へ強い送りバントをしました。3Bが前進チャージしています。あなたは【キャッチャー（C）】です。正しい動きはどれですか？",
+  "category": "バント処理",
+  "situation": {
+    "balls": 0,
+    "strikes": 1,
+    "outs": 0,
+    "runners": [
+      "r1",
+      "r2"
+    ],
+    "targetPosition": "C"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 195,
+      "y": 350
+    },
+    "runners": {
+      "batter": "BatterBoxR",
+      "r1": {
+        "anchor": "Base1",
+        "dx": -15,
+        "dy": -15
+      },
+      "r2": {
+        "anchor": "Base2",
+        "dx": -15,
+        "dy": 5
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 65,
+    "players": {
+      "3B": {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 65
+      },
+      "SS": {
+        "to": "Base3",
+        "start": 20,
+        "end": 65
+      },
+      "2B": {
+        "to": "Base1",
+        "start": 20,
+        "end": 65
+      }
+    },
+    "runners": {
+      "batter": {
+        "to": {
+          "x": 295,
+          "y": 375
+        },
+        "start": 20,
+        "end": 65
+      },
+      "r1": {
+        "to": {
+          "between": [
+            "Base1",
+            "Base2"
+          ],
+          "ratio": 0.45
+        },
+        "start": 15,
+        "end": 65
+      },
+      "r2": {
+        "to": {
+          "between": [
+            "Base2",
+            "Base3"
+          ],
+          "ratio": 0.55
+        },
+        "start": 15,
+        "end": 65
+      }
+    },
+    "ball": [
+      {
+        "to": "Home",
+        "start": 0,
+        "end": 20,
+        "arcHeight": 0
+      },
+      {
+        "to": "HitPoint",
+        "start": 20,
+        "end": 65,
+        "arcHeight": 0
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "本塁を守りつつ、3Bへ「サード！（またはファースト！）」と送球先を大声で指示する",
+      "isCorrect": true,
+      "explanation": "正解！打球処理する3Bは走者に背を向けているため、捕手が全体の状況を見て送球先を明確にコールします。",
+      "postTimeline": {
+        "duration": 80,
+        "players": {
+          "C": {
+            "to": "Home",
+            "start": 0,
+            "end": 25
+          },
+          "SS": {
+            "to": "Base3",
+            "start": 0,
+            "end": 20
+          },
+          "2B": {
+            "to": "Base1",
+            "start": 0,
+            "end": 20
+          }
+        },
+        "runners": {
+          "batter": {
+            "to": "Base1",
+            "start": 0,
+            "end": 50
+          },
+          "r1": {
+            "to": "Base2",
+            "start": 0,
+            "end": 45
+          },
+          "r2": {
+            "to": "Base3",
+            "start": 0,
+            "end": 45,
+            "hideAtEnd": true
+          }
+        },
+        "umpires": {
+          "U_3B": {
+            "to": {
+              "anchor": "Base3",
+              "dx": -15,
+              "dy": -15
+            },
+            "start": 0,
+            "end": 35,
+            "callText": "OUT! (3塁封殺)",
+            "callFrame": 48
+          }
+        },
+        "ball": [
+          {
+            "to": "Base3",
+            "start": 12,
+            "end": 45,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "自ら3塁ベースカバーに向かって走る",
+      "isCorrect": false,
+      "explanation": "不正解：3塁カバーはSSの役割であり、捕手が本塁を空けると2塁走者が一気に本塁を狙えます。",
+      "postTimeline": {
+        "duration": 80,
+        "players": {
+          "C": {
+            "to": "Base3",
+            "start": 0,
+            "end": 45
+          }
+        },
+        "runners": {
+          "r2": {
+            "to": "Home",
+            "start": 0,
+            "end": 60,
+            "hideAtEnd": true
+          }
+        },
+        "ball": [
+          {
+            "to": "Base3",
+            "start": 12,
+            "end": 45,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "1塁送球のカバーのため1塁後方へ走る",
+      "isCorrect": false,
+      "explanation": "不正解：3塁封殺のタイミングがある場面では1塁後方へ走らず、本塁で指示を出すのが優先です。",
+      "postTimeline": {
+        "duration": 80,
+        "players": {
+          "C": {
+            "to": {
+              "between": [
+                "Home",
+                "Base1"
+              ],
+              "ratio": 0.35
+            },
+            "start": 0,
+            "end": 45
+          }
+        },
+        "runners": {
+          "batter": {
+            "to": "Base1",
+            "start": 0,
+            "end": 50
+          },
+          "r2": {
+            "to": "Base3",
+            "start": 0,
+            "end": 45
+          }
+        },
+        "ball": [
+          {
+            "to": "Base1",
+            "start": 12,
+            "end": 50,
+            "arcHeight": 0
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "C",
+      "label": "キャッチャー（C）",
+      "action": "本塁前で構え、3Bへ送球先（3塁または1塁）を指示する",
+      "reason": "前方の走者がすべて見える捕手が司令塔となります。"
+    },
+    {
+      "position": "3B",
+      "label": "サード（3B）",
+      "action": "前進して打球を捕球し、捕手の指示に従って3塁または1塁へ送球する",
+      "reason": "2塁走者を3塁で刺せる場合は3塁へ投げます。"
+    },
+    {
+      "position": "SS",
+      "label": "ショート（SS）",
+      "action": "空いた3塁ベースに入り、3Bからの送球を受ける",
+      "reason": "バントシフトではSSが3塁ベースカバーに入ります。"
+    },
+    {
+      "position": "2B",
+      "label": "セカンド（2B）",
+      "action": "1塁ベースカバーに入る",
+      "reason": "1Bの前進に備えて1塁ベースを守ります。"
+    }
+  ]
+}

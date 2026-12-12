@@ -1,0 +1,119 @@
+{
+  "id": "A002",
+  "title": "0死（B0-S2）走者満塁：ピッチャーゴロ（ホームゲッツー）",
+  "description": "0死満塁の場面で、ピッチャー正面のゴロが飛びました。あなたは【キャッチャー（C）】です。正しい動きはどれですか？",
+  "category": "内野ゴロ",
+  "situation": {
+    "balls": 0,
+    "strikes": 2,
+    "outs": 0,
+    "runners": ["r1", "r2", "r3"],
+    "targetPosition": "C"
+  },
+  "initialState": {
+    "hitPoint": { "x": 250, "y": 325 },
+    "runners": {
+      "batter": "BatterBoxR",
+      "r1": { "anchor": "Base1", "dx": -15, "dy": -15 },
+      "r2": { "anchor": "Base2", "dx": -15, "dy": 5 },
+      "r3": { "anchor": "Base3", "dx": 5, "dy": 15 }
+    }
+  },
+  "preTimeline": {
+    "duration": 70,
+    "players": {
+      "P": { "to": "HitPoint", "start": 25, "end": 70 }
+    },
+    "runners": {
+      "batter": { "to": { "x": 300, "y": 365 }, "start": 25, "end": 70 },
+      "r1": { "to": { "between": ["Base1", "Base2"], "ratio": 0.4 }, "start": 15, "end": 70 },
+      "r2": { "to": { "between": ["Base2", "Base3"], "ratio": 0.4 }, "start": 15, "end": 70 },
+      "r3": { "to": { "between": ["Base3", "Home"], "ratio": 0.45 }, "start": 15, "end": 70 }
+    },
+    "ball": [
+      { "to": "Home", "start": 0, "end": 25, "arcHeight": 0 },
+      { "to": "HitPoint", "start": 25, "end": 70, "arcHeight": 0 }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "ホームベースを踏んでフォースアウトを取り、すぐ1塁へ送球して併殺（1-2-3）を狙う",
+      "isCorrect": true,
+      "explanation": "正解！満塁はすべてフォースプレーのため、本塁を踏んでから1塁へ転送する1-2-3のホームゲッツーが最善です。",
+      "postTimeline": {
+        "duration": 85,
+        "players": {
+          "C": { "to": "Home", "start": 0, "end": 25 },
+          "1B": { "to": "Base1", "start": 0, "end": 30 },
+          "2B": { "to": "Base2", "start": 0, "end": 30 },
+          "3B": { "to": "Base3", "start": 0, "end": 30 },
+          "SS": { "to": "Base2", "start": 0, "end": 35 }
+        },
+        "runners": {
+          "batter": { "to": "Base1", "start": 0, "end": 65, "hideAtEnd": true },
+          "r1": { "to": "Base2", "start": 0, "end": 45 },
+          "r2": { "to": "Base3", "start": 0, "end": 50 },
+          "r3": { "to": "Home", "start": 0, "end": 40, "hideAtEnd": true }
+        },
+        "umpires": {
+          "U_Home": { "to": { "anchor": "Home", "dx": -15, "dy": 15 }, "start": 0, "end": 30, "callText": "OUT!", "callFrame": 35 },
+          "U_1B": { "to": { "anchor": "Base1", "dx": -15, "dy": -15 }, "start": 0, "end": 45, "callText": "OUT! (併殺)", "callFrame": 70 }
+        },
+        "ball": [
+          { "to": "Home", "start": 5, "end": 35, "arcHeight": 0 },
+          { "to": "Base1", "start": 35, "end": 70, "arcHeight": 0 }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "1塁送球のバックアップのため1塁ファウルライン後方へ走る",
+      "isCorrect": false,
+      "explanation": "不正解：満塁のピッチャーゴロでは本塁でのフォースアウトを優先するため、捕手は本塁から離れてはいけません。",
+      "postTimeline": {
+        "duration": 85,
+        "players": {
+          "C": { "to": { "between": ["Home", "Base1"], "ratio": 0.35 }, "start": 0, "end": 45 }
+        },
+        "runners": {
+          "batter": { "to": "Base1", "start": 0, "end": 50 },
+          "r3": { "to": "Home", "start": 0, "end": 45, "hideAtEnd": true }
+        },
+        "umpires": {
+          "U_Home": { "to": { "anchor": "Home", "dx": -15, "dy": 15 }, "start": 0, "end": 30, "callText": "SAFE! (失点)", "callFrame": 45 }
+        },
+        "ball": [
+          { "to": "Base1", "start": 10, "end": 50, "arcHeight": 0 }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "3塁ベース方向へ移動して3塁送球を指示する",
+      "isCorrect": false,
+      "explanation": "不正解：3塁に投げても本塁生還を許してしまいます。満塁時はまず本塁でアウトを取ります。",
+      "postTimeline": {
+        "duration": 85,
+        "players": {
+          "C": { "to": { "between": ["Home", "Base3"], "ratio": 0.35 }, "start": 0, "end": 45 }
+        },
+        "runners": {
+          "r3": { "to": "Home", "start": 0, "end": 45, "hideAtEnd": true }
+        },
+        "umpires": {
+          "U_Home": { "to": { "anchor": "Home", "dx": -15, "dy": 15 }, "start": 0, "end": 30, "callText": "SAFE! (失点)", "callFrame": 45 }
+        },
+        "ball": [
+          { "to": "Base3", "start": 10, "end": 45, "arcHeight": 0 }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    { "position": "C", "label": "キャッチャー（C）", "action": "本塁を踏み、打者走者を刺すため1塁へ送球する", "reason": "満塁のゴロは本塁がフォースアウトになるため、タッチ不要で1-2-3の併殺が狙えます。" },
+    { "position": "P", "label": "ピッチャー（P）", "action": "打球を捕球し、本塁のキャッチャーへ確実に送球する", "reason": "0死満塁ではまずホームで1つアウトを取って失点を防ぎます。" },
+    { "position": "1B", "label": "ファースト（1B）", "action": "1塁ベースに入り、キャッチャーからの転送に備える", "reason": "1-2-3併殺の最後のアウトを1塁で成立させます。" },
+    { "position": "RF", "label": "ライト（RF）", "action": "1塁後方へ前進し、1塁送球の悪送球に備える", "reason": "捕手からの1塁送球が逸れた場合に備えてカバーします。" }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "id": "A012",
+  "title": "0死（B1-S0）走者1塁：1塁牽制悪送球のカバー（RF）",
+  "description": "0死走者1塁でピッチャーが1塁へ牽制球を投げましたが、1塁手の頭上を越えてファウルゾーン方向へ逸れました。あなたは【ライト（RF）】です。正しい動きはどれですか？",
+  "category": "カバーリング",
+  "situation": {
+    "balls": 1,
+    "strikes": 0,
+    "outs": 0,
+    "runners": [
+      "r1"
+    ],
+    "targetPosition": "RF"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 405,
+      "y": 295
+    },
+    "runners": {
+      "r1": {
+        "anchor": "Base1",
+        "dx": -18,
+        "dy": -18
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 55,
+    "players": {
+      "1B": {
+        "to": "Base1",
+        "start": 0,
+        "end": 35
+      }
+    },
+    "runners": {
+      "r1": {
+        "to": "Base1",
+        "start": 0,
+        "end": 35
+      }
+    },
+    "ball": [
+      {
+        "to": "HitPoint",
+        "start": 10,
+        "end": 55,
+        "arcHeight": 0.15
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "1塁後方のファウルゾーンへ全力で走り、逸れたボールを捕って2塁（または3塁）へ送球する",
+      "isCorrect": true,
+      "explanation": "正解！投手の1塁牽制のときは、万が一の悪送球に備えてRFが最初から1塁延長線上へ寄っておくのが鉄則です。",
+      "postTimeline": {
+        "duration": 75,
+        "players": {
+          "RF": {
+            "to": "HitPoint",
+            "start": 0,
+            "end": 35
+          },
+          "2B": {
+            "to": "Base2",
+            "start": 0,
+            "end": 30
+          },
+          "SS": {
+            "to": "Base2",
+            "start": 0,
+            "end": 35
+          }
+        },
+        "runners": {
+          "r1": {
+            "to": "Base2",
+            "start": 10,
+            "end": 55
+          }
+        },
+        "umpires": {
+          "U_2B": {
+            "to": {
+              "anchor": "Base2",
+              "dx": -15,
+              "dy": -15
+            },
+            "start": 0,
+            "end": 35,
+            "callText": "SAFE! (進塁阻止)",
+            "callFrame": 60
+          }
+        },
+        "ball": [
+          {
+            "to": "Base2",
+            "start": 35,
+            "end": 65,
+            "arcHeight": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "定位置のまま動かず、1Bが追いかけるのを待つ",
+      "isCorrect": false,
+      "explanation": "不正解：1Bが追いかけていては間に合わず、走者に3塁まで一気に進まれてしまいます。",
+      "postTimeline": {
+        "duration": 75,
+        "runners": {
+          "r1": {
+            "to": "Base3",
+            "start": 0,
+            "end": 65
+          }
+        },
+        "ball": [
+          {
+            "to": "HitPoint",
+            "start": 0,
+            "end": 40,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "2塁ベースカバーに向かって走る",
+      "isCorrect": false,
+      "explanation": "不正解：2塁は2B/SSが守っており、1塁後方のバックアップはRFの役目です。",
+      "postTimeline": {
+        "duration": 75,
+        "players": {
+          "RF": {
+            "to": "Base2",
+            "start": 0,
+            "end": 45
+          }
+        },
+        "runners": {
+          "r1": {
+            "to": "Base3",
+            "start": 0,
+            "end": 65
+          }
+        },
+        "ball": [
+          {
+            "to": "HitPoint",
+            "start": 0,
+            "end": 40,
+            "arcHeight": 0
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "RF",
+      "label": "ライト（RF）",
+      "action": "1塁線後方のファウルゾーンへ素早くカバーし、2・3塁進塁を防ぐ",
+      "reason": "牽制球のたびに数歩でも1塁延長線上へ寄っておく意識が大切です。"
+    },
+    {
+      "position": "2B",
+      "label": "セカンド（2B）",
+      "action": "2塁ベースに入り、RFからの返球に備える",
+      "reason": "1塁走者の二進・三進を止めるためベースに入ります。"
+    },
+    {
+      "position": "1B",
+      "label": "ファースト（1B）",
+      "action": "捕れないと分かったらすぐRFへ声をかけ、ベース付近に残る",
+      "reason": "走者の帰塁や転送に備えます。"
+    }
+  ]
+}

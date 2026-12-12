@@ -1,0 +1,213 @@
+{
+  "id": "A014",
+  "title": "1死（B0-S1）走者2塁：2塁牽制プレー（SS）",
+  "description": "1死走者2塁の場面で、2塁走者のリードが大きくなっています（ピッチャーがセットポジションに入りました）。あなたは【ショート（SS）】です。正しい動きはどれですか？",
+  "category": "盗塁・重盗対策",
+  "situation": {
+    "balls": 0,
+    "strikes": 1,
+    "outs": 1,
+    "runners": [
+      "r2"
+    ],
+    "targetPosition": "SS"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 250,
+      "y": 200
+    },
+    "runners": {
+      "r2": {
+        "anchor": "Base2",
+        "dx": -30,
+        "dy": 12
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 50,
+    "players": {
+      "2B": {
+        "to": {
+          "anchor": "Pos:2B",
+          "dx": -10,
+          "dy": 5
+        },
+        "start": 10,
+        "end": 50
+      }
+    },
+    "runners": {
+      "r2": {
+        "to": {
+          "between": [
+            "Base2",
+            "Base3"
+          ],
+          "ratio": 0.25
+        },
+        "start": 15,
+        "end": 50
+      }
+    },
+    "ball": [
+      {
+        "to": "Pos:P",
+        "start": 0,
+        "end": 50,
+        "arcHeight": 0
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "2塁走者の死角側からタイミングを合わせて2塁ベースへ入り、Pからの牽制球を受けてタッチする",
+      "isCorrect": true,
+      "explanation": "正解！SSが2塁ベースへ入って走者のリードを牽制（または刺す）し、2Bは悪送球に備えて2塁後方寄りでカバーします。",
+      "postTimeline": {
+        "duration": 65,
+        "players": {
+          "SS": {
+            "to": "Base2",
+            "start": 0,
+            "end": 25
+          },
+          "2B": {
+            "to": {
+              "anchor": "Base2",
+              "dx": 20,
+              "dy": -20
+            },
+            "start": 0,
+            "end": 30
+          },
+          "CF": {
+            "to": {
+              "anchor": "Base2",
+              "dx": 0,
+              "dy": -45
+            },
+            "start": 0,
+            "end": 35
+          }
+        },
+        "runners": {
+          "r2": {
+            "to": "Base2",
+            "start": 5,
+            "end": 38,
+            "hideAtEnd": true
+          }
+        },
+        "umpires": {
+          "U_2B": {
+            "to": {
+              "anchor": "Base2",
+              "dx": -15,
+              "dy": -15
+            },
+            "start": 0,
+            "end": 25,
+            "callText": "OUT! (牽制死)",
+            "callFrame": 38
+          }
+        },
+        "ball": [
+          {
+            "to": "Base2",
+            "start": 10,
+            "end": 34,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "1塁ベース方向へ大きく移動する",
+      "isCorrect": false,
+      "explanation": "不正解：1塁には走者がおらず、2塁走者のリードを野放しにしてしまいます。",
+      "postTimeline": {
+        "duration": 65,
+        "players": {
+          "SS": {
+            "to": "Base1",
+            "start": 0,
+            "end": 40
+          }
+        },
+        "runners": {
+          "r2": {
+            "to": "Base3",
+            "start": 10,
+            "end": 50
+          }
+        },
+        "ball": [
+          {
+            "to": "Pos:P",
+            "start": 0,
+            "end": 40,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "レフト前方の芝生まで下がって待機する",
+      "isCorrect": false,
+      "explanation": "不正解：2塁走者のリードを詰めるため、2Bと連携して2塁ベース周辺で牽制を行います。",
+      "postTimeline": {
+        "duration": 65,
+        "players": {
+          "SS": {
+            "to": {
+              "x": 160,
+              "y": 185
+            },
+            "start": 0,
+            "end": 35
+          }
+        },
+        "runners": {
+          "r2": {
+            "to": "Base3",
+            "start": 10,
+            "end": 50
+          }
+        },
+        "ball": [
+          {
+            "to": "Pos:P",
+            "start": 0,
+            "end": 40,
+            "arcHeight": 0
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "SS",
+      "label": "ショート（SS）",
+      "action": "走者の視界に入りにくいタイミング（カウント制など）で2塁ベースへ入る",
+      "reason": "2塁走者に大きなリードを取らせないことが盗塁・単打での生還を防ぎます。"
+    },
+    {
+      "position": "2B",
+      "label": "セカンド（2B）",
+      "action": "SSがベースに入った時は2塁後方のカバー位置へ寄る",
+      "reason": "万が一牽制が逸れた場合にセンターと協力してカバーします。"
+    },
+    {
+      "position": "CF",
+      "label": "センター（CF）",
+      "action": "2塁牽制に備えて数歩前進し、センター抜けを防ぐ",
+      "reason": "牽制悪送球で2塁走者が3塁・本塁へ進むのを防ぎます。"
+    }
+  ]
+}

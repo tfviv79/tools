@@ -1,0 +1,265 @@
+{
+  "id": "A006",
+  "title": "1死（B1-S2）走者1・3塁：一・三塁の重盗対策（SS）",
+  "description": "1死走者1・3塁から1塁走者が二盗し、同時に3塁走者が本塁へ突入し始めました。あなたは【ショート（SS）】です。正しい動きはどれですか？",
+  "category": "盗塁・重盗対策",
+  "situation": {
+    "balls": 1,
+    "strikes": 2,
+    "outs": 1,
+    "runners": [
+      "r1",
+      "r3"
+    ],
+    "targetPosition": "SS"
+  },
+  "initialState": {
+    "hitPoint": {
+      "x": 250,
+      "y": 420
+    },
+    "runners": {
+      "r1": {
+        "anchor": "Base1",
+        "dx": -15,
+        "dy": -15
+      },
+      "r3": {
+        "anchor": "Base3",
+        "dx": 5,
+        "dy": 15
+      }
+    }
+  },
+  "preTimeline": {
+    "duration": 60,
+    "players": {
+      "2B": {
+        "to": "Base2",
+        "start": 15,
+        "end": 60
+      }
+    },
+    "runners": {
+      "r1": {
+        "to": {
+          "between": [
+            "Base1",
+            "Base2"
+          ],
+          "ratio": 0.6
+        },
+        "start": 10,
+        "end": 60
+      },
+      "r3": {
+        "to": {
+          "between": [
+            "Base3",
+            "Home"
+          ],
+          "ratio": 0.45
+        },
+        "start": 18,
+        "end": 60
+      }
+    },
+    "ball": [
+      {
+        "to": "Home",
+        "start": 0,
+        "end": 20,
+        "arcHeight": 0
+      },
+      {
+        "to": {
+          "between": [
+            "Home",
+            "Base2"
+          ],
+          "ratio": 0.45
+        },
+        "start": 20,
+        "end": 60,
+        "arcHeight": 0.15
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "opt_1",
+      "text": "2塁ベース手前へ前進して捕手の送球をカットし、本塁へ返球する",
+      "isCorrect": true,
+      "explanation": "正解！3塁走者が本塁へ突入したため、2塁送球を途中でカットして本塁でアウトにするのが最優先です。",
+      "postTimeline": {
+        "duration": 80,
+        "players": {
+          "SS": {
+            "to": {
+              "between": [
+                "Base2",
+                "Pos:P"
+              ],
+              "ratio": 0.45
+            },
+            "start": 0,
+            "end": 20
+          },
+          "C": {
+            "to": "Home",
+            "start": 0,
+            "end": 20
+          }
+        },
+        "runners": {
+          "r1": {
+            "to": "Base2",
+            "start": 0,
+            "end": 40
+          },
+          "r3": {
+            "to": "Home",
+            "start": 0,
+            "end": 50,
+            "hideAtEnd": true
+          }
+        },
+        "umpires": {
+          "U_Home": {
+            "to": {
+              "anchor": "Home",
+              "dx": -15,
+              "dy": 15
+            },
+            "start": 0,
+            "end": 30,
+            "callText": "OUT! (本塁阻止)",
+            "callFrame": 48
+          }
+        },
+        "ball": [
+          {
+            "to": {
+              "between": [
+                "Base2",
+                "Pos:P"
+              ],
+              "ratio": 0.45
+            },
+            "start": 0,
+            "end": 18,
+            "arcHeight": 0
+          },
+          {
+            "to": "Home",
+            "start": 18,
+            "end": 46,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_2",
+      "text": "送球をスルーして2塁ベース上へ下がる",
+      "isCorrect": false,
+      "explanation": "不正解：2塁まで送球を通すと、その間に3塁走者が本塁へ生還してしまいます。",
+      "postTimeline": {
+        "duration": 80,
+        "players": {
+          "SS": {
+            "to": "Base2",
+            "start": 0,
+            "end": 30
+          }
+        },
+        "runners": {
+          "r1": {
+            "to": "Base2",
+            "start": 0,
+            "end": 40
+          },
+          "r3": {
+            "to": "Home",
+            "start": 0,
+            "end": 45,
+            "hideAtEnd": true
+          }
+        },
+        "umpires": {
+          "U_Home": {
+            "to": {
+              "anchor": "Home",
+              "dx": -15,
+              "dy": 15
+            },
+            "start": 0,
+            "end": 30,
+            "callText": "SAFE! (失点)",
+            "callFrame": 48
+          }
+        },
+        "ball": [
+          {
+            "to": "Base2",
+            "start": 0,
+            "end": 35,
+            "arcHeight": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "opt_3",
+      "text": "3塁ベースカバーに向かって走る",
+      "isCorrect": false,
+      "explanation": "不正解：3塁走者はすでに本塁へ向かっているため、送球をカットして本塁へ投げます。",
+      "postTimeline": {
+        "duration": 80,
+        "players": {
+          "SS": {
+            "to": "Base3",
+            "start": 0,
+            "end": 40
+          }
+        },
+        "runners": {
+          "r3": {
+            "to": "Home",
+            "start": 0,
+            "end": 45,
+            "hideAtEnd": true
+          }
+        },
+        "ball": [
+          {
+            "to": "Base2",
+            "start": 0,
+            "end": 35,
+            "arcHeight": 0
+          }
+        ]
+      }
+    }
+  ],
+  "positionExplanations": [
+    {
+      "position": "SS",
+      "label": "ショート（SS）",
+      "action": "2塁手前で送球をカットし、本塁へ返球する",
+      "reason": "3塁走者の本塁突入が見えた瞬間にカットを選択します。"
+    },
+    {
+      "position": "2B",
+      "label": "セカンド（2B）",
+      "action": "2塁ベースに入り、SSに「ホーム！」と声をかける",
+      "reason": "3塁走者の動きを正面から見られる2Bの指示が重要です。"
+    },
+    {
+      "position": "C",
+      "label": "キャッチャー（C）",
+      "action": "送球後すぐ本塁前に構え、カットからの返球を受ける",
+      "reason": "本塁でのタッチプレーに備えます。"
+    }
+  ]
+}
